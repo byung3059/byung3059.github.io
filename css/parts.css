@@ -1,0 +1,57 @@
+/* 공통 호버, 버튼 */
+
+/* 줄바꿈 */
+
+.text-line { display: block; text-wrap: balance; }
+.nowrap { white-space: nowrap; }
+p, li, h1, h2, h3 { text-wrap: balance; }
+
+/* 이동 후 초점 테두리 숨김 */
+[tabindex="-1"]:focus { outline: 0; }
+
+/* 화면 낭독기용 */
+.sr-only { position: absolute; width: 2px; height: 2px; overflow: hidden; clip-path: inset(50%); }
+
+/* 글자 교차 */
+
+.text-swap { display: block; position: relative; width: max-content; max-width: 100%; overflow: clip; white-space: pre; }
+.text-swap i { position: relative; display: inline-block; vertical-align: top; font-style: inherit; transition: transform 0.48s calc(var(--i) * 0.024s) cubic-bezier(0.625, 0.05, 0, 1); }
+.text-swap i::after { content: attr(data-c); position: absolute; top: 100%; left: 0; }
+a:focus-visible .text-swap i { transform: translateY(-100%); }
+
+@media (hover: hover) {
+  a:hover .text-swap i { transform: translateY(-100%); }
+}
+
+/* 버튼 */
+
+.button {
+  --beam: #fff;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 32px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--on-dark);
+  font: var(--regular) 16px / 1.5 var(--serif);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+/* 라인 빛 */
+.button__beam { position: absolute; inset: 0; z-index: -1; padding: 2px; overflow: clip; border-radius: 20px; pointer-events: none; mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000); }
+.button__beam i { position: absolute; top: 0; left: 0; width: 80px; height: 40px; background: radial-gradient(closest-side, var(--beam), transparent); offset-path: inset(0 round 20px); offset-rotate: 0deg; animation: button-beam 4s linear infinite; }
+@keyframes button-beam { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+.on-light .button { --beam: var(--void); color: var(--void); } /* 흰 배경 */
+
+@media (prefers-reduced-motion: reduce) {
+  .text-swap i, .button { transition: none; }
+  .button__beam i { animation: none; }
+}

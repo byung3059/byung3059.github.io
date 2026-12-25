@@ -50,7 +50,7 @@
     const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: range });
     tl.fromTo(intro, { '--j': 0 }, { '--j': 1, duration: 1.4 }, .4).fromTo('.intro__frame', { scale: fit }, { scale: () => fit() * .76, duration: 1.4 }, .4)
       .to('.intro__part p', { opacity: 0, duration: .4 }, .8).fromTo('.intro__word', { opacity: 0, yPercent: 24 }, { opacity: 1, yPercent: 0, duration: .5, ease: 'power2.out' }, 1.6)
-      .fromTo(intro, { '--f': 0 }, { '--f': 1, duration: 1.4, immediateRender: false }, 2).to('.intro__frame', { scale: 1, duration: 1.4 }, 2);
+      .to('.intro__frame', { scale: 1, duration: 1.4 }, 2);
     cover(tl);
   }
   addEventListener('load', () => ScrollTrigger.refresh()); document.fonts.ready.then(() => ScrollTrigger.refresh());

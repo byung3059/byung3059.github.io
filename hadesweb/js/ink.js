@@ -3,13 +3,15 @@
   'use strict';
   const cv = document.querySelector('.nav__ink'), nav = document.querySelector('.nav');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, gl = !still && cv.getContext('webgl', { antialias: false });
-  const FS = `precision highp float;uniform vec2 R;uniform float T,I,N;uniform vec3 S[8];
+  // 번지는 식 (load.js도 같이 씀)
+  window.INK = `precision highp float;uniform vec2 R;uniform float T,N;uniform vec3 S[8];
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-void main(){float u=sqrt(R.x*R.y);vec2 p=gl_FragCoord.xy/u,k=p+N;
+float ink(){float u=sqrt(R.x*R.y);vec2 p=gl_FragCoord.xy/u,k=p+N;
 float w=(n(k*5.)-.5)*.2+(n(k*13.)-.5)*.09+(n(k*34.)-.5)*.034+(n(k*80.)-.5)*.014,d=9.;
 for(int i=0;i<8;i++){float t=clamp((T-S[i].z)/(1.-S[i].z),0.,1.),e=length(p-S[i].xy*R/u)-mix(-.18,.8,t*(1.6-.6*t)),m=max(.07-abs(d-e),0.)/.07;d=min(d,e)-m*m*.0175;}
-d+=w;float a=smoothstep(.012,-.002,d)*.8+smoothstep(-.002,-.03,d)*.2;gl_FragColor=vec4(0,0,0,mix(a,1.-a,I));}`;
+return d+w;}\n`;
+  const FS = INK + `uniform float I;void main(){float d=ink(),a=smoothstep(.012,-.002,d)*.8+smoothstep(-.002,-.03,d)*.2;gl_FragColor=vec4(0,0,0,mix(a,1.-a,I));}`;
   let p = null;
   if (gl) {
     p = gl.createProgram();

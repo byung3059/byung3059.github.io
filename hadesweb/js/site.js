@@ -23,27 +23,35 @@
   const show = (list) => list.forEach((el) => io.observe(el));
   addEventListener('site-ready', () => show($$('[data-line]').filter((el) => !hero.contains(el))), { once: true });
 
-  // 인트로: 세 조각이 붙어 첫 화면이 됨
-  const hero = $('.hero'), silk = $('.hero__silk'), back = $('.hero__back'), RISE = 1200, STEP = 140, HOLD = 1600, JOIN = 1300, WAIT = 500;
-  const CUT = [[.3, .08], [.2, .18], [.12, .26]];
-  const inout = (t) => { t = clamp(t); return t < .5 ? 8 * t ** 4 : 1 - (2 - 2 * t) ** 4 / 2; };
-  const box = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`;
-  function cut(t) {
-    // 작고 흐린 데서 크고 또렷하게
-    const clear = 1 - (1 - clamp(t / (RISE + STEP * 2))) ** 3;
-    back.style.opacity = clamp(t / 500); back.style.filter = clear < 1 ? `blur(${(40 * (1 - clear)).toFixed(1)}px)` : '';
-    const W = hero.clientWidth, H = hero.clientHeight, side = parseFloat(getComputedStyle(hero).paddingLeft), gap = W > 768 ? 24 : 8, w = (W - 2 * side - 2 * gap) / 3, j = inout((t - HOLD) / JOIN);
-    silk.style.clipPath = `path("${CUT.map(([a, b], i) => {
-      const g = 1 - (1 - clamp((t - i * STEP) / RISE)) ** 3, x = mix(side + i * (w + gap), i * W / 3 - 1, j), y = mix(a * H, 0, j), bw = mix(w, W / 3 + 2, j), bh = mix((1 - a - b) * H, H, j);
-      return box(x + bw * (1 - g) / 2, y + bh * (1 - g) / 2, bw * g, bh * g, mix(16, 0, j) * g);
-    }).join('')}")`;
-  }
-  function opened() { silk.style.clipPath = back.style.filter = back.style.opacity = ''; root.classList.add('is-shown'); hero.classList.add('is-open'); dispatchEvent(new Event('hero-open')); show([...hero.querySelectorAll('[data-line]')]); }
+  // 인트로: 글씨가 다 써지면 메뉴처럼 번지며 열림
+  const hero = $('.hero'), load = $('.load'), LEAST = 3200, MOST = 9000, OPEN = 1500;
+  function opened() { root.classList.add('is-shown'); hero.classList.add('is-open'); dispatchEvent(new Event('hero-open')); show([...hero.querySelectorAll('[data-line]')]); }
   function intro() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || scrollY > innerHeight * .5) return opened();
-    let t0 = 0;
-    cut(0);
-    requestAnimationFrame(function step() { t0 = t0 || performance.now(); const t = performance.now() - t0 - WAIT; if (t >= HOLD + JOIN) return opened(); cut(t); requestAnimationFrame(step); });
+    const draw = !matchMedia('(prefers-reduced-motion: reduce)').matches && scrollY <= innerHeight * .5 && makeLoad($('.load__ink')), pen = draw && makePen($('.load__pen')), bar = $('.load__bar i');
+    if (!draw) { load.remove(); return opened(); }
+    // 불러올 것: 글꼴, 이미지
+    let done = 0, now = 0, t0 = 0, last = 0, t1 = 0, open = false;
+    const jobs = [document.fonts.load('100px Italiana'), document.fonts.load('700 32px "Pretendard Variable"', '하데스웹'), ...$$('main img').map((el) => { el.loading = 'eager'; return el.decode(); })];
+    jobs.forEach((job) => job.catch(() => {}).then(() => { done++; }));
+    // 쓰는 동안 스크롤 막음
+    const stop = (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, keys = (e) => { if (/^(Arrow|Page|Home|End| )/.test(e.key)) stop(e); };
+    const hold = (on) => { const f = on ? 'addEventListener' : 'removeEventListener'; ['wheel', 'touchmove'].forEach((type) => window[f](type, stop, { capture: true, passive: false })); window[f]('keydown', keys, true); };
+    hold(true);
+    requestAnimationFrame(function step() {
+      const t = performance.now(); if (!t0) t0 = last = t; const dt = Math.min(50, t - last); last = t;
+      if (!t1) {
+        const goal = t - t0 > MOST ? 1 : Math.min(done / jobs.length, (t - t0) / LEAST);
+        now = Math.min(goal, now + (goal - now) * (1 - Math.exp(-dt / 120)) + dt / 8000);
+        pen(now); bar.style.transform = `scaleX(${now})`;
+        if (now === 1) { t1 = t + 800; draw(0); load.classList.add('is-done'); }
+      } else {
+        const p = clamp((t - t1) / OPEN); draw(p);
+        // 거의 열리면 글자 등장
+        if (p > .72 && !open) { open = true; hold(false); opened(); }
+        if (p === 1) return load.remove();
+      }
+      requestAnimationFrame(step);
+    });
   }
 
   // 맨 위로

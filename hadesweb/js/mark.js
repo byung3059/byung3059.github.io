@@ -47,7 +47,7 @@ void main(){X=ro(.24);Y=ro(sin(K)*.75+Q);o=(shot(gl_FragCoord.xy+vec2(.25,.2))+s
   function back() {
     const h = innerHeight, y = scrollY, r = slot.getBoundingClientRect(), max = foot.getBoundingClientRect().bottom + y - h - 2;
     // 자리가 화면 가운데 올 때 도착, 못 오면 맨 아래에서
-    const end = Math.min(max, r.top + y + r.height / 2 - h * (r.width > W * .5 ? .44 : .5)), top = Math.min(foot.getBoundingClientRect().top + y - h, end - h * .36);
+    const end = Math.min(max, r.top + y + r.height / 2 - h * (r.width > W * .5 ? .36 : .46)), top = Math.min(foot.getBoundingClientRect().top + y - parseFloat(getComputedStyle(foot).paddingTop), end - h * .4);
     return clamp((y - top) / (end - top));
   }
   function size() {
@@ -69,8 +69,8 @@ void main(){X=ro(.24);Y=ro(sin(K)*.75+Q);o=(shot(gl_FragCoord.xy+vec2(.25,.2))+s
     const h = innerHeight, up = 1 - (1 - rise) ** 4; let S, X, Y, spin;
     // 가운데서 돌며 커진 다음 위로
     if (a < 1) { const y = a * all, d = H * .12, u = y - hold + d / 2, g = clamp(y / hold); S = mix(big, far, g * g * (3 - 2 * g)); X = W / 2; Y = H / 2 - 1.15 * (u < 0 ? 0 : u < d ? u * u / (2 * d) : u - d / 2) + (1 - up) * H; spin = (1 - up) * 2 + y / hold * Math.PI; }
-    // 푸터 안에서만 자리로 이동
-    else { const r = slot.getBoundingClientRect(), e = b * b * (3 - 2 * b), top = foot.getBoundingClientRect().top, full = Math.min(r.width * 1.2, (W - r.left - r.width / 2) * 2 - 2); S = mix(full * .72, full, e); X = Math.max(r.left + S * .33, mix(W / 2, r.left + r.width / 2, e)); Y = mix(top + full * .4, r.top + r.height / 2, e); spin = (1 - e) * -1.5 * Math.PI; }
+    // 화면 위 가운데서 내려와 자리로
+    else { const r = slot.getBoundingClientRect(), e = b * b * (3 - 2 * b), full = Math.min(r.width * 1.2, (W - r.left - r.width / 2) * 2 - 2); S = mix(full * .8, full, e); X = mix(W / 2, r.left + r.width / 2, e); Y = mix(-S / 2, r.top + r.height / 2, e); spin = (1 - e) * -1.5 * Math.PI; }
     const shown = (a < 1 || b > 0) && Y + S / 2 > 0 && Y - S / 2 < h; cv.style.visibility = shown ? 'visible' : 'hidden'; if (!shown) { cv.style.position = 'fixed'; return; }
     // 도착하면 푸터에 고정
     const dock = b === 1; cv.style.position = dock ? 'absolute' : 'fixed';

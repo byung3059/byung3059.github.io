@@ -1,5 +1,5 @@
 /* 기본 */
-:root { --red: #7a0607; --black: #111; --white: #fff; --en: Italiana, 'Pretendard Variable', Pretendard, sans-serif; --ko: 'Pretendard Variable', Pretendard, sans-serif; --side: 80px; --gap: 240px; --hero: 128px; --giant: 112px; --big: 128px; --title: 64px; --head: 32px; --sub: 20px; --name: 28px; --text: 16px; --card: 32px; --list: 96px; --space: 24px; --ease: cubic-bezier(.2, .8, .2, 1); }
+:root { --red: #7a0607; --black: #222; --white: #fff; --en: Italiana, 'Pretendard Variable', Pretendard, sans-serif; --ko: 'Pretendard Variable', Pretendard, sans-serif; --side: 80px; --gap: 240px; --hero: 128px; --giant: 112px; --big: 128px; --title: 64px; --head: 32px; --sub: 20px; --name: 28px; --text: 16px; --card: 32px; --list: 96px; --space: 24px; --ease: cubic-bezier(.2, .8, .2, 1); }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: #000; -webkit-text-size-adjust: 100%; }
 body { background: #000; color: var(--white); font: 300 var(--text)/1.5 var(--ko); word-break: keep-all; overflow-x: clip; -webkit-font-smoothing: antialiased; }
@@ -175,7 +175,7 @@ body, button { text-transform: uppercase; }
 .expertise__list li { display: flex; flex-direction: column; flex: 1 1 calc(100% / var(--n) - var(--space)); min-width: 0; height: 480px; border-radius: 16px; overflow: hidden; background: var(--white); }
 .expertise__list span { padding: var(--card) var(--card) 0; font-size: 18px; }
 .expertise__list h3 { padding: 16px var(--card) 24px; font-size: var(--name); font-weight: 700; white-space: nowrap; letter-spacing: -.02em; }
-.expertise__list p { padding: 0 var(--card) var(--card); color: #333; }
+.expertise__list p { padding: 0 var(--card) var(--card); color: var(--black); }
 .expertise__list div { flex: 1; min-height: 0; overflow: hidden; }
 .expertise__list img { pointer-events: none; transition: transform 1.2s var(--ease); }
 @media (hover: hover) { .expertise__list li:hover img { transform: scale(1.06); } }
@@ -185,7 +185,7 @@ body, button { text-transform: uppercase; }
 .process__list li { position: relative; flex: 1 1 calc(100% / var(--n) - var(--space)); min-height: 480px; padding: var(--card) var(--card) 208px; border-radius: 16px; background: var(--white); }
 .process__list span { font-size: 18px; }
 .process__list h3 { padding: 16px 0 24px; font-size: var(--name); font-weight: 700; }
-.process__list p { color: #333; }
+.process__list p { color: var(--black); }
 .process__list img { position: absolute; right: -16px; bottom: -8px; width: 256px; height: 256px; animation: float 2.6s ease-in-out infinite alternate; }
 .process__list li:nth-child(2) img { animation-duration: 3s; animation-delay: -1.8s; }
 .process__list li:nth-child(3) img { animation-duration: 2.8s; animation-delay: -.8s; }
@@ -209,7 +209,7 @@ body, button { text-transform: uppercase; }
 .basic__list, .faq__list { width: 56%; }
 .basic__list div { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 32px 0; border-top: 1px solid rgba(17, 17, 17, .16); }
 .basic__list dt { font-size: 20px; font-weight: 700; }
-.basic__list dd { width: 60%; line-height: 1.5; color: #333; }
+.basic__list dd { width: 60%; line-height: 1.5; color: var(--black); }
 
 /* 자주 묻는 질문 */
 .faq__list { border-top: 1px solid rgba(255, 255, 255, .16); }
@@ -249,7 +249,7 @@ body, button { text-transform: uppercase; }
 .policy__close { position: relative; width: 24px; height: 24px; }
 .policy__close::before, .policy__close::after { content: ''; position: absolute; left: 0; top: 11px; width: 24px; height: 2px; background: currentColor; transform: rotate(45deg); }
 .policy__close::after { transform: rotate(-45deg); }
-.policy__body { padding: 32px 40px 40px; overflow-y: auto; overscroll-behavior: contain; color: #333; }
+.policy__body { padding: 32px 40px 40px; overflow-y: auto; overscroll-behavior: contain; color: var(--black); }
 .policy__body:focus { outline: none; }
 .policy__body h3 { padding: 32px 0 8px; color: var(--black); font-size: 18px; font-weight: 700; }
 .policy__body h3:first-child { padding-top: 0; }

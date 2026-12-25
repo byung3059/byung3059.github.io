@@ -145,8 +145,8 @@ body, button { text-transform: uppercase; }
 /* 회사 소개 */
 .intro { padding: var(--gap) 0 0; }
 .intro__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 80px; padding: 0 var(--side); }
-.intro__text { flex: none; font-size: 18px; }
-.intro__top .head { font-size: 48px; }
+.intro__text { font-size: 18px; }
+.intro__top .head { flex: none; font-size: 48px; }
 .intro__run { --j: 1; position: relative; margin-top: 24px; }
 .intro__run.is-run { height: 1014vh; }
 .intro__stop, .intro__track { position: absolute; left: 0; width: 100%; pointer-events: none; }
@@ -488,9 +488,10 @@ body, button { text-transform: uppercase; }
   .about__copy .title { font-size: 34px; }
   .about__copy p { font-size: 15px; }
   .expertise__list li { height: 368px; }
-  .process__list li, .process__list li:nth-child(5) { padding-right: 128px; }
-  .process__list img { width: 136px; height: 136px; margin-bottom: -68px; }
-  .industry__list { --glass: 104px; }
+  .process__list li, .process__list li:nth-child(5) { padding: 24px 112px 24px 20px; }
+  .process__list img { right: -12px; width: 128px; height: 128px; margin-bottom: -64px; }
+  .industry__list { --glass: 96px; }
+  .industry__list li { column-gap: 16px; }
   .intro__text { font-size: 15px; }
 }
 @media (max-width: 360px) {

@@ -54,7 +54,7 @@
   }
 
   // 기다릴 것
-  const face = Promise.all(['400', 'italic 400'].map((w) => document.fonts.load(`${w} 160px "Playfair Display"`, 'Design')));
+  const face = Promise.all(['400', 'italic 400'].map((w) => document.fonts.load(`${w} 160px "Bodoni Moda"`, 'Design')));
   const photos = [...document.querySelectorAll('.main_visual__slide li:nth-child(-n + 6) img')].slice(0, 6)
     .map((img) => img.complete ? 0 : new Promise((done) => { img.onload = img.onerror = done; }));
   const jobs = [face, ...photos, ...(window.scenes || [])];

@@ -338,7 +338,7 @@
   ask();
   document.fonts.ready.then(() => {
     ask();
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.fonts.load('700 1000px "Playfair Display"', 'Byun').then(sign);
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.fonts.load('700 1000px "Bodoni Moda"', 'Byun').then(sign);
   });
   (window.loader?.opened ?? Promise.resolve()).then(() => {
     all('[data-reveal]').forEach((el) => risen.observe(el));

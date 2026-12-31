@@ -12,6 +12,7 @@ body {
   color: var(--on-dark-soft);
   font: var(--regular) var(--body) var(--font);
   word-break: keep-all;
+  font-synthesis: none; /* 가짜 굵기, 기울임 막기 */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -223,7 +224,7 @@ h3 { color: var(--on-dark); font: var(--bold) var(--card-title) var(--serif); }
 .footer__glass { height: var(--footer-glass); margin: calc(var(--footer-glass) / -2) 0; } /* 글 높이 기준 */
 .footer__contact { display: flow-root; margin: var(--head) 0 var(--sans-bottom); }
 .footer__contact div { display: flex; gap: 32px; padding: 8px 0; }
-.footer__contact div:first-child { margin-top: -0.2em; padding-top: 0; }
+.footer__contact div:first-child { margin-top: -0.35em; padding-top: 0; }
 .footer__contact div:last-child { padding-bottom: 0; }
 .footer__contact dt { flex: 0 0 96px; }
 .footer__contact dd { color: var(--on-dark); }

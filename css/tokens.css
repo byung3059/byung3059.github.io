@@ -1,19 +1,10 @@
 /* 디자인 변수 */
 
-/* 한글 속 영문 글꼴 */
-@font-face {
-  font-family: "Latin Serif";
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2") format("woff2");
-  unicode-range: U+0026, U+0030-0039, U+0040-005A, U+0061-007A;
-}
-
 :root {
   --sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; /* 한글 */
-  --font: "Latin Serif", var(--sans);
+  --font: var(--sans); /* 본문: 작은 영문, 숫자도 한글 글꼴로 */
 
-  --serif: "Playfair Display", Georgia, serif; /* 영문 */
+  --serif: "Bodoni Moda", Georgia, serif; /* 영문 */
 
   /* 굵기 */
   --black: 900;
@@ -47,8 +38,8 @@
   --small: 16px / 1.5;     /* 작은 글 */
 
   /* 글자 위아래 빈칸 (행간 1.5 기준, 글꼴 실측값) */
-  --serif-top: -0.451em;    /* 영문 대문자 위 */
-  --serif-bottom: -0.334em; /* 영문 기준선 아래 */
+  --serif-top: -0.363em;    /* 영문 대문자 위 */
+  --serif-bottom: -0.388em; /* 영문 기준선 아래 */
   --sans-top: -0.3em;       /* 한글 위 */
   --sans-bottom: -0.35em;   /* 한글 아래 */
 
